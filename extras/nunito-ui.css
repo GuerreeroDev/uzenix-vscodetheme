@@ -1,0 +1,60 @@
+/*
+ * Uzenix: Nunito SemiBold for the VS Code interface.
+ *
+ * A color theme cannot change fonts, so install.ps1 adds this file to VS Code's
+ * workbench.html (or load it with the "Custom CSS and JS Loader" extension).
+ * See the README section "UI font (Nunito)".
+ *
+ * Only the workbench UI changes: sidebar, tabs, menus, status bar, command
+ * palette, notifications, settings. The code editor and the terminal keep
+ * your monospace font (editor.fontFamily / terminal.integrated.fontFamily).
+ */
+
+/* install.ps1 copies Nunito next to workbench.html, so it loads even if Windows
+   has not exposed the system font to VS Code. */
+@font-face {
+  font-family: "Geist Mono";
+  src: local("Geist Mono"), url("./uzenix-geist-mono.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: local("Geist Mono Italic"), url("./uzenix-geist-mono-italic.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: italic;
+}
+@font-face {
+  font-family: "Uzenix UI";
+  src: url("./uzenix-nunito.ttf") format("truetype");
+  font-weight: 200 1000;
+  font-style: normal;
+}
+
+.monaco-workbench,
+.monaco-workbench .monaco-button,
+.monaco-workbench input,
+.monaco-workbench textarea,
+.monaco-workbench select,
+.monaco-workbench .quick-input-widget,
+.monaco-workbench .notifications-toasts,
+.monaco-workbench .notifications-center,
+.monaco-workbench .monaco-menu,
+.monaco-workbench .context-view,
+.monaco-workbench .settings-editor,
+.monaco-workbench .extension-editor {
+  font-family: "Uzenix UI", "Nunito", "Segoe UI", sans-serif !important;
+  font-weight: 600 !important;
+}
+
+/* Keep code areas monospace and at the weight set in your editor settings. */
+.monaco-workbench .monaco-editor .view-lines,
+.monaco-workbench .monaco-editor .margin-view-overlays,
+.monaco-workbench .monaco-editor .inputarea,
+.monaco-workbench .monaco-editor .suggest-widget .monaco-list .monaco-list-row,
+.monaco-workbench .monaco-editor .monaco-hover code,
+.monaco-workbench .xterm,
+.monaco-workbench .xterm * {
+  font-weight: normal !important;
+}
+

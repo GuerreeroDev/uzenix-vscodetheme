@@ -1,0 +1,7 @@
+scripts/**
+.vscode/**
+.gitignore
+images/**
+*.vsix
+install.ps1
+**/desktop.ini

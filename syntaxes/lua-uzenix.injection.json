@@ -1,0 +1,22 @@
+{
+  "scopeName": "uzenix.lua.injection",
+  "injectionSelector": "L:source.lua -string -comment",
+  "patterns": [
+    {
+      "match": "(?<![^.]\\.|:)\\btrue\\b",
+      "name": "constant.language.boolean.true.lua"
+    },
+    {
+      "match": "(?<![^.]\\.|:)\\bfalse\\b",
+      "name": "constant.language.boolean.false.lua"
+    },
+    {
+      "match": "==|~=|<=|>=|<(?!const>|close>)|>",
+      "name": "keyword.operator.comparison.lua"
+    },
+    {
+      "match": "(?<![=~<>!])=(?!=)",
+      "name": "keyword.operator.assignment.lua"
+    }
+  ]
+}

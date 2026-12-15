@@ -1,0 +1,14 @@
+{
+  "scopeName": "uzenix.json.injection",
+  "injectionSelector": "L:source.json -string -comment, L:source.json.comments -string -comment",
+  "patterns": [
+    {
+      "match": "(?<![.\\w])true(?![\\w])",
+      "name": "constant.language.boolean.true.json"
+    },
+    {
+      "match": "(?<![.\\w])false(?![\\w])",
+      "name": "constant.language.boolean.false.json"
+    }
+  ]
+}

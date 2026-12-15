@@ -1,0 +1,14 @@
+{
+  "scopeName": "uzenix.sql.injection",
+  "injectionSelector": "L:source.sql -string -comment",
+  "patterns": [
+    {
+      "match": "(?i)(?<![.\\w])true(?![\\w])",
+      "name": "constant.language.boolean.true.sql"
+    },
+    {
+      "match": "(?i)(?<![.\\w])false(?![\\w])",
+      "name": "constant.language.boolean.false.sql"
+    }
+  ]
+}

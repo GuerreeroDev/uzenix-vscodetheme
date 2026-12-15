@@ -1,0 +1,14 @@
+{
+  "scopeName": "uzenix.python.injection",
+  "injectionSelector": "L:source.python -string -comment",
+  "patterns": [
+    {
+      "match": "(?<![.\\w])True(?![\\w])",
+      "name": "constant.language.boolean.true.python"
+    },
+    {
+      "match": "(?<![.\\w])False(?![\\w])",
+      "name": "constant.language.boolean.false.python"
+    }
+  ]
+}

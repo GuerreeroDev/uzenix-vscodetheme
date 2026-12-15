@@ -1,0 +1,98 @@
+{
+  "name": "uzenix-vscodetheme",
+  "displayName": "Uzenix VSCode Theme",
+  "description": "A premium dark theme with neutral black and charcoal surfaces, a quiet grey interface and carefully tuned syntax colors.",
+  "version": "1.3.6",
+  "publisher": "uzenix",
+  "license": "MIT",
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "dark theme",
+    "color theme",
+    "midnight",
+    "night",
+    "semantic highlighting",
+    "lua",
+    "typescript"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:lua"
+  ],
+  "galleryBanner": {
+    "color": "#0f0f0f",
+    "theme": "dark"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "label": "Uzenix",
+        "uiTheme": "vs-dark",
+        "path": "./themes/theme-color.json"
+      }
+    ],
+    "grammars": [
+      {
+        "scopeName": "uzenix.lua.injection",
+        "path": "./syntaxes/lua-uzenix.injection.json",
+        "injectTo": [
+          "source.lua"
+        ]
+      },
+      {
+        "scopeName": "uzenix.json.injection",
+        "path": "./syntaxes/json-uzenix.injection.json",
+        "injectTo": [
+          "source.json",
+          "source.json.comments"
+        ]
+      },
+      {
+        "scopeName": "uzenix.python.injection",
+        "path": "./syntaxes/python-uzenix.injection.json",
+        "injectTo": [
+          "source.python"
+        ]
+      },
+      {
+        "scopeName": "uzenix.sql.injection",
+        "path": "./syntaxes/sql-uzenix.injection.json",
+        "injectTo": [
+          "source.sql"
+        ]
+      },
+      {
+        "scopeName": "uzenix.styled.injection",
+        "path": "./syntaxes/styled-uzenix.injection.json",
+        "injectTo": [
+          "source.js",
+          "source.js.jsx",
+          "source.ts",
+          "source.tsx"
+        ]
+      }
+    ],
+    "productIconThemes": [
+      {
+        "id": "uzenix-icons",
+        "label": "Uzenix Icons",
+        "path": "./icons/uzenix-product-icons.json"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "package": "npx --yes @vscode/vsce package --no-dependencies --allow-missing-repository"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/paabloosaancheez/uzenix-vscodetheme"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "fonts": [
+    {
+      "id": "lucide",
+      "src": [{ "path": "./lucide.woff2", "format": "woff2" }],
+      "weight": "normal",
+      "style": "normal"
+    }
+  ],
+  "iconDefinitions": {
+    "explorer-view-icon": { "fontCharacter": "\\e0cf", "fontId": "lucide" },
+    "files": { "fontCharacter": "\\e0cf", "fontId": "lucide" },
+    "search-view-icon": { "fontCharacter": "\\e151", "fontId": "lucide" },
+    "search": { "fontCharacter": "\\e151", "fontId": "lucide" },
+    "source-control-view-icon": { "fontCharacter": "\\e0e2", "fontId": "lucide" },
+    "source-control": { "fontCharacter": "\\e0e2", "fontId": "lucide" }
+  }
+}
