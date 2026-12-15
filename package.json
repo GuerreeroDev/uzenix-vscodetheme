@@ -2,7 +2,7 @@
   "name": "uzenix-vscodetheme",
   "displayName": "Uzenix VSCode Theme",
   "description": "A premium dark theme with neutral black and charcoal surfaces, a quiet grey interface and carefully tuned syntax colors.",
-  "version": "1.3.6",
+  "version": "1.4.0",
   "publisher": "uzenix",
   "license": "MIT",
   "icon": "icon.png",
@@ -33,9 +33,16 @@
   "contributes": {
     "themes": [
       {
-        "label": "Uzenix",
+        "id": "Uzenix",
+        "label": "Uzenix Soft",
         "uiTheme": "vs-dark",
-        "path": "./themes/theme-color.json"
+        "path": "./themes/uzenix-soft.json"
+      },
+      {
+        "id": "Uzenix Vivid",
+        "label": "Uzenix Vivid",
+        "uiTheme": "vs-dark",
+        "path": "./themes/uzenix-vivid.json"
       }
     ],
     "grammars": [
@@ -88,7 +95,7 @@
     ]
   },
   "scripts": {
-    "build": "node scripts/build.js",
+    "build": "node scripts/build.js soft && node scripts/build.js vivid",
     "package": "npx --yes @vscode/vsce package --no-dependencies --allow-missing-repository"
   },
   "repository": {

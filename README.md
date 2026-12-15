@@ -12,7 +12,9 @@
 
 ## Qué incluye
 
-- **Tema de color "Uzenix".** Fondos negro y carbón sin tintes de color. La barra lateral, las pestañas y la barra de estado son grises, y el editor tiene el mismo fondo que la barra lateral.
+- **Dos temas de color a elegir** en *Preferences: Color Theme*:
+  - **Uzenix Soft:** fondos negro y carbón sin tintes de color y colores de código suaves. La barra lateral, las pestañas y la barra de estado son grises, y el editor tiene el mismo fondo que la barra lateral.
+  - **Uzenix Vivid:** la misma estructura con fondo gris piedra oscuro (`#1e1f21`) y colores de código mucho más intensos.
 - **Colores de código suaves y con contraste alto.** Cada color significa lo mismo en todos los lenguajes.
 - **Parámetros de Lua en toda la función.** El tema trae un pequeño analizador propio que colorea cada uso de un parámetro (`data`, `cb`…), no solo donde se declara. No necesita otra extensión.
 - **CSS dentro de JavaScript/TypeScript.** El CSS de `styled.div`, `css`, `createGlobalStyle`, `keyframes`… se colorea igual que en un archivo `.css`, sin instalar nada más.
@@ -49,7 +51,7 @@ Funciona con VS Code y VS Code Insiders. Después de cada actualización de VS C
 
 ### Opción 2: solo el tema (cualquier sistema)
 
-1. Descarga [`uzenix-vscodetheme-1.3.6.vsix`](uzenix-vscodetheme-1.3.6.vsix) de este repositorio.
+1. Descarga [`uzenix-vscodetheme-1.4.0.vsix`](uzenix-vscodetheme-1.4.0.vsix) de este repositorio.
 2. En VS Code, abre la paleta de comandos (`Ctrl+Shift+P` / `Cmd+Shift+P`) y ejecuta **Extensions: Install from VSIX…**.
 3. Elige el tema en **Preferences: Color Theme → Uzenix**.
 4. Opcional: activa los iconos en **Preferences: Product Icon Theme → Uzenix Icons**.
@@ -57,12 +59,12 @@ Funciona con VS Code y VS Code Insiders. Después de cada actualización de VS C
 O desde la terminal:
 
 ```powershell
-code --install-extension uzenix-vscodetheme-1.3.6.vsix
+code --install-extension uzenix-vscodetheme-1.4.0.vsix
 ```
 
 ---
 
-## Capturas
+## Capturas: Uzenix Soft
 
 ### JSX (React)
 ![JSX](images/jsx.png)
@@ -103,11 +105,54 @@ code --install-extension uzenix-vscodetheme-1.3.6.vsix
 ### JSON
 ![JSON](images/json.png)
 
+
+## Capturas: Uzenix Vivid
+
+### JSX (React)
+![JSX · Vivid](images/vivid/jsx.png)
+
+### TypeScript
+![TypeScript · Vivid](images/vivid/typescript.png)
+
+### Lua
+![Lua · Vivid](images/vivid/lua.png)
+
+### Java
+![Java · Vivid](images/vivid/java.png)
+
+### Python
+![Python · Vivid](images/vivid/python.png)
+
+### C#
+![C# · Vivid](images/vivid/csharp.png)
+
+### PHP
+![PHP · Vivid](images/vivid/php.png)
+
+### C++
+![C++ · Vivid](images/vivid/cpp.png)
+
+### HTML
+![HTML · Vivid](images/vivid/html.png)
+
+### CSS
+![CSS · Vivid](images/vivid/css.png)
+
+### CSS dentro de JSX (styled-components)
+![CSS en JSX · Vivid](images/vivid/styled.png)
+
+### SQL
+![SQL · Vivid](images/vivid/sql.png)
+
+### JSON
+![JSON · Vivid](images/vivid/json.png)
+
+
 ---
 
 ## Paleta
 
-### Código
+### Código: Uzenix Soft
 
 | Color | Hex | Se usa en |
 | --- | --- | --- |
@@ -124,17 +169,34 @@ code --install-extension uzenix-vscodetheme-1.3.6.vsix
 | Blanco | `#e6e6e6` | Propiedades CSS, claves JSON, texto HTML |
 | Pizarra | `#7d8590` | Comentarios *(cursiva)* |
 
+### Código: Uzenix Vivid
+
+| Color | Hex | Se usa en |
+| --- | --- | --- |
+| Rosa fuerte | `#ff5f87` | Palabras clave, operadores, etiquetas HTML |
+| Turquesa | `#4fe0e6` | Funciones, métodos, clases, tipos |
+| Naranja | `#ffa05c` | Strings |
+| Azul cielo | `#7cc7ff` | Constantes, `nil` / `null`, `self` / `this` |
+| Azul | `#6fa8ff` | Propiedades, claves de tablas, atributos HTML |
+| Dorado | `#ffcc4d` | Parámetros *(cursiva)*, selectores CSS |
+| Lima | `#c6e94b` | Números |
+| Verde / rojo | `#4ade80` / `#f25555` | `true` / `false` |
+| Blanco suave | `#e4e6ea` | Variables |
+| Gris | `#b4b4b4` | `=`, `==`, corchetes y puntuación |
+| Blanco | `#e6e6e6` | Propiedades CSS, claves JSON, texto HTML |
+| Gris neutro | `#6f737a` | Comentarios *(cursiva)* |
+
 ### Interfaz
 
-| Hex | Se usa en |
-| --- | --- |
-| `#0f0f0f` | Todo VS Code: editor, barra lateral, pestañas, panel, terminal, barras de título, actividad y estado |
-| `#131313` | Bordes |
-| `#151515` | Menús, paleta de comandos y ventanas emergentes |
-| `#161616` | Línea actual |
-| `#b8b8b8` | Acento de la interfaz: cursor, foco, pestaña activa |
+| Soft | Vivid | Se usa en |
+| --- | --- | --- |
+| `#0f0f0f` | `#1e1f21` | Todo VS Code: editor, barra lateral, pestañas, panel, terminal, barras de título, actividad y estado |
+| `#131313` | `#232426` | Bordes |
+| `#151515` | `#242527` | Menús, paleta de comandos y ventanas emergentes |
+| `#161616` | `#232426` | Línea actual |
+| `#b8b8b8` | `#c8c9cc` | Acento de la interfaz: cursor, foco, pestaña activa |
 
-Los colores del código se mezclan un poco con el fondo (como si estuvieran al 88 % de opacidad) para que no deslumbren sobre el negro.
+En Uzenix Soft, los colores del código se mezclan un poco con el fondo (como si estuvieran al 88 % de opacidad) para que no deslumbren sobre el negro. Uzenix Vivid los usa al 100 %.
 
 ---
 
@@ -151,7 +213,7 @@ Los colores del código se mezclan un poco con el fondo (como si estuvieran al 8
 
 ## Modificar los colores
 
-`themes/theme-color.json` se genera a partir de la paleta de `scripts/build.js`. Para cambiar un color en todo el tema, edita la paleta y ejecuta:
+`themes/uzenix-soft.json` y `themes/uzenix-vivid.json` se generan a partir de la paleta de `scripts/build.js`. Para cambiar un color en los dos temas, edita la paleta y ejecuta:
 
 ```powershell
 npm run build
