@@ -20,16 +20,94 @@
 - **CSS dentro de JavaScript/TypeScript.** El CSS de `styled.div`, `css`, `createGlobalStyle`, `keyframes`… se colorea igual que en un archivo `.css`, sin instalar nada más.
 - **`true` / `false` en verde y rojo** en Lua, JavaScript, TypeScript, Python, SQL, JSON y más.
 - **Iconos "Uzenix Icons".** Explorador, búsqueda y control de código fuente con iconos [Lucide](https://lucide.dev); el resto se queda como en VS Code.
-- **Varios editores.** VS Code, VS Code Insiders, Cursor, Windsurf, VSCodium, Trae, Antigravity y Zed (ver [Editores compatibles](#editores-compatibles)).
+- **Varios editores.** VS Code, VS Code Insiders, Cursor, Windsurf, VSCodium, Trae, Antigravity y Zed (ver [Instalación](#instalación)).
 - **Fuentes (opcional, Windows).** El instalador pone **Nunito SemiBold** en la interfaz y **Geist Mono** en el editor.
 
 ---
 
 ## Instalación
 
-### Opción 1: instalador completo (Windows, recomendado)
+Elige tu editor:
 
-Instala el tema y los iconos, las fuentes Nunito y Geist Mono, y aplica Nunito a la interfaz en todos los editores compatibles que tengas instalados.
+- [VS Code](#vs-code)
+- [Cursor](#cursor)
+- [Windsurf, VSCodium, Trae, Antigravity y otros basados en VS Code](#windsurf-vscodium-trae-antigravity-y-otros)
+- [Zed](#zed)
+- [Instalador automático para Windows (todos a la vez, con fuentes)](#instalador-automático-windows)
+
+Descargas directas:
+
+- Extensión para VS Code y derivados: [**uzenix-vscodetheme-1.5.0.vsix**](https://github.com/paabloosaancheez/uzenix-vscodetheme/raw/main/uzenix-vscodetheme-1.5.0.vsix)
+- Tema para Zed: [**uzenix.json**](https://github.com/paabloosaancheez/uzenix-vscodetheme/raw/main/zed/themes/uzenix.json)
+
+### VS Code
+
+1. Descarga [`uzenix-vscodetheme-1.5.0.vsix`](https://github.com/paabloosaancheez/uzenix-vscodetheme/raw/main/uzenix-vscodetheme-1.5.0.vsix).
+2. En VS Code pulsa `Ctrl+Shift+P` (`Cmd+Shift+P` en Mac), escribe **Extensions: Install from VSIX…** y elige el archivo descargado.
+3. Pulsa `Ctrl+K` y luego `Ctrl+T` (`Cmd+K Cmd+T` en Mac) y elige **Uzenix Soft** o **Uzenix Vivid**.
+4. Opcional: `Ctrl+Shift+P` → **Preferences: Product Icon Theme** → **Uzenix Icons**.
+
+Desde la terminal, en la carpeta donde descargaste el archivo:
+
+```powershell
+code --install-extension uzenix-vscodetheme-1.5.0.vsix
+```
+
+### Cursor
+
+Cursor usa el mismo archivo que VS Code.
+
+1. Descarga [`uzenix-vscodetheme-1.5.0.vsix`](https://github.com/paabloosaancheez/uzenix-vscodetheme/raw/main/uzenix-vscodetheme-1.5.0.vsix).
+2. En Cursor pulsa `Ctrl+Shift+P` (`Cmd+Shift+P` en Mac), escribe **Extensions: Install from VSIX…** y elige el archivo. También puedes arrastrar el archivo al panel de extensiones.
+3. Pulsa `Ctrl+K` y luego `Ctrl+T` (`Cmd+K Cmd+T` en Mac) y elige **Uzenix Soft** o **Uzenix Vivid**.
+4. Opcional: `Ctrl+Shift+P` → **Preferences: Product Icon Theme** → **Uzenix Icons**.
+
+Desde la terminal:
+
+```powershell
+cursor --install-extension uzenix-vscodetheme-1.5.0.vsix
+```
+
+### Windsurf, VSCodium, Trae, Antigravity y otros
+
+Todos los editores basados en VS Code usan el mismo `.vsix`: instálalo con **Extensions: Install from VSIX…** igual que en [VS Code](#vs-code), o desde la terminal:
+
+```powershell
+windsurf --install-extension uzenix-vscodetheme-1.5.0.vsix   # Windsurf
+codium --install-extension uzenix-vscodetheme-1.5.0.vsix     # VSCodium
+```
+
+### Zed
+
+1. Descarga [`uzenix.json`](https://github.com/paabloosaancheez/uzenix-vscodetheme/raw/main/zed/themes/uzenix.json).
+2. Muévelo a la carpeta de temas de Zed (créala si no existe):
+   - **Windows:** pulsa `Win+R`, escribe `%APPDATA%\Zed\themes` y pulsa Enter.
+   - **macOS y Linux:** `~/.config/zed/themes/`
+3. En Zed pulsa `Ctrl+K` y luego `Ctrl+T` (`Cmd+K Cmd+T` en Mac), escribe **Uzenix** y elige **Uzenix Soft** o **Uzenix Vivid**. Si no aparece, reinicia Zed.
+
+O con un solo comando:
+
+```powershell
+# Windows (PowerShell)
+New-Item -ItemType Directory -Force "$env:APPDATA\Zed\themes" | Out-Null; Invoke-WebRequest https://raw.githubusercontent.com/paabloosaancheez/uzenix-vscodetheme/main/zed/themes/uzenix.json -OutFile "$env:APPDATA\Zed\themes\uzenix.json"
+```
+
+```bash
+# macOS y Linux
+mkdir -p ~/.config/zed/themes && curl -fsSL -o ~/.config/zed/themes/uzenix.json https://raw.githubusercontent.com/paabloosaancheez/uzenix-vscodetheme/main/zed/themes/uzenix.json
+```
+
+Opcional: para tener las mismas fuentes, abre los ajustes de Zed (`Ctrl+,` / `Cmd+,`) y añade (necesitas tener instaladas [Nunito](https://fonts.google.com/specimen/Nunito) y [Geist Mono](https://fonts.google.com/specimen/Geist+Mono)):
+
+```json
+"ui_font_family": "Nunito",
+"ui_font_weight": 600,
+"buffer_font_family": "Geist Mono",
+```
+
+### Instalador automático (Windows)
+
+Instala el tema y los iconos en todos los editores compatibles que tengas (VS Code, VS Code Insiders, Cursor, Windsurf, VSCodium, Trae, Antigravity y Zed), instala las fuentes Nunito y Geist Mono, y pone Nunito SemiBold en la interfaz.
 
 1. Descarga el repositorio: **Code → Download ZIP** y descomprímelo, o clónalo:
 
@@ -44,47 +122,11 @@ Instala el tema y los iconos, las fuentes Nunito y Geist Mono, y aplica Nunito a
    powershell -ExecutionPolicy Bypass -File .\install.ps1
    ```
 
-3. Abre el editor. El tema **Uzenix Soft**, los iconos **Uzenix Icons** y Geist Mono ya estarán seleccionados.
+3. Abre el editor. **Uzenix Soft**, **Uzenix Icons** y Geist Mono ya estarán seleccionados.
 
-Detecta y configura VS Code, VS Code Insiders, Cursor, Windsurf, VSCodium, Trae, Antigravity y Zed. En Zed copia el tema a `%APPDATA%\Zed\themes` y pone Nunito SemiBold y Geist Mono desde sus propios ajustes, sin tocar el programa. Después de cada actualización de VS Code (o de un editor basado en él), vuelve a ejecutar `install.ps1` para recuperar la fuente de la interfaz: la actualización deshace ese cambio. Se puede ejecutar varias veces sin problema.
+En Zed, Nunito y Geist Mono se ponen con sus propios ajustes, sin tocar el programa. En VS Code y sus derivados, cada actualización del editor quita la fuente de la interfaz: vuelve a ejecutar `install.ps1` para recuperarla. Se puede ejecutar varias veces sin problema.
 
-> VS Code puede avisar de que la instalación "parece estar dañada". Es normal al cambiar la fuente de la interfaz y puedes ignorarlo. Si no quieres tocar la interfaz, usa la opción 2.
-
-### Opción 2: solo el tema en VS Code, Cursor, Windsurf, VSCodium… (cualquier sistema)
-
-1. Descarga [`uzenix-vscodetheme-1.5.0.vsix`](uzenix-vscodetheme-1.5.0.vsix) de este repositorio.
-2. En el editor, abre la paleta de comandos (`Ctrl+Shift+P` / `Cmd+Shift+P`) y ejecuta **Extensions: Install from VSIX…**.
-3. Elige el tema en **Preferences: Color Theme → Uzenix**.
-4. Opcional: activa los iconos en **Preferences: Product Icon Theme → Uzenix Icons**.
-
-O desde la terminal:
-
-```powershell
-code --install-extension uzenix-vscodetheme-1.5.0.vsix       # VS Code
-cursor --install-extension uzenix-vscodetheme-1.5.0.vsix     # Cursor
-windsurf --install-extension uzenix-vscodetheme-1.5.0.vsix   # Windsurf
-codium --install-extension uzenix-vscodetheme-1.5.0.vsix     # VSCodium
-```
-
-### Opción 3: Zed (cualquier sistema)
-
-1. Copia [`zed/themes/uzenix.json`](zed/themes/uzenix.json) a la carpeta de temas de Zed:
-   - Windows: `%APPDATA%\Zed\themes\`
-   - macOS y Linux: `~/.config/zed/themes/`
-2. En Zed, abre el selector de temas (`Ctrl+K Ctrl+T` / `Cmd+K Cmd+T`) y elige **Uzenix Soft** o **Uzenix Vivid**.
-
-También puedes cargar la carpeta [`zed/`](zed) como extensión con **zed: install dev extension**.
-
-Opcional, en `settings.json` de Zed:
-
-```json
-{
-  "theme": "Uzenix Soft",
-  "ui_font_family": "Nunito",
-  "ui_font_weight": 600,
-  "buffer_font_family": "Geist Mono"
-}
-```
+> VS Code puede avisar de que la instalación "parece estar dañada". Es normal al cambiar la fuente de la interfaz y puedes ignorarlo. Si no quieres tocar la interfaz, instala solo el `.vsix` como se explica arriba.
 
 ---
 
