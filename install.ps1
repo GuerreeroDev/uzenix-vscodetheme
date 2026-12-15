@@ -1,5 +1,6 @@
 # Uzenix installer (Windows)
-#  1. Installs the Uzenix theme VSIX and selects it.
+#  Works with VS Code, VS Code Insiders, Cursor, Windsurf, VSCodium, Trae, Antigravity and Zed (whichever are installed).
+#  1. Installs the Uzenix theme VSIX and selects it (Zed: copies zed/themes/uzenix.json and selects it).
 #  2. Installs Nunito (UI) and Geist Mono (code) for the current user, from the official Google Fonts repo,
 #     and sets Geist Mono as the editor font.
 #  3. Applies Nunito SemiBold to the VS Code interface (editor and terminal keep their monospace font)
@@ -15,33 +16,50 @@ function Write-Step([string]$m) { Write-Host ""; Write-Host "==> $m" -Foreground
 function Write-Ok([string]$m) { Write-Host "    OK  $m" -ForegroundColor Green }
 function Write-Note([string]$m) { Write-Host "    --  $m" -ForegroundColor Gray }
 
-# ---------------------------------------------------------------- locate VS Code (Stable and/or Insiders)
-Write-Step 'Buscando VS Code'
+# ---------------------------------------------------------------- locate VS Code and its forks (Cursor, Windsurf, VSCodium...)
+Write-Step 'Buscando editores'
 $editions = @(
   @{ Name = 'VS Code'; Dir = 'Microsoft VS Code'; Cli = 'code.cmd'; Settings = 'Code' },
-  @{ Name = 'VS Code Insiders'; Dir = 'Microsoft VS Code Insiders'; Cli = 'code-insiders.cmd'; Settings = 'Code - Insiders' }
+  @{ Name = 'VS Code Insiders'; Dir = 'Microsoft VS Code Insiders'; Cli = 'code-insiders.cmd'; Settings = 'Code - Insiders' },
+  @{ Name = 'Cursor'; Dir = 'cursor'; Cli = 'cursor.cmd'; Settings = 'Cursor' },
+  @{ Name = 'Windsurf'; Dir = 'Windsurf'; Cli = 'windsurf.cmd'; Settings = 'Windsurf' },
+  @{ Name = 'VSCodium'; Dir = 'VSCodium'; Cli = 'codium.cmd'; Settings = 'VSCodium' },
+  @{ Name = 'Trae'; Dir = 'Trae'; Cli = 'trae.cmd'; Settings = 'Trae' },
+  @{ Name = 'Antigravity'; Dir = 'Antigravity'; Cli = 'antigravity.cmd'; Settings = 'Antigravity' }
 )
+$cliRels = @('bin', 'resources\app\bin')
 $found = @()
 foreach ($e in $editions) {
   $dirs = @()
   $onPath = Get-Command $e.Cli -ErrorAction SilentlyContinue
-  if ($onPath) { $dirs += (Split-Path (Split-Path $onPath.Source)) }
+  if ($onPath) {
+    $binDir = Split-Path $onPath.Source
+    foreach ($rel in $cliRels) { if ($binDir.ToLower().EndsWith('\' + $rel.ToLower())) { $dirs += $binDir.Substring(0, $binDir.Length - $rel.Length - 1) } }
+  }
   $dirs += (Join-Path $env:LOCALAPPDATA ('Programs\' + $e.Dir))
   $dirs += (Join-Path $env:ProgramFiles $e.Dir)
-  $dir = $dirs | Where-Object { $_ -and (Test-Path (Join-Path $_ ('bin\' + $e.Cli))) } | Select-Object -First 1
-  if ($dir) {
-    $e.InstallDir = $dir
-    $e.CodeCmd = Join-Path $dir ('bin\' + $e.Cli)
+  $hit = $null
+  foreach ($d in $dirs) {
+    foreach ($rel in $cliRels) {
+      if (-not $hit -and $d -and (Test-Path (Join-Path $d ($rel + '\' + $e.Cli)))) { $hit = @{ Dir = $d; Cmd = (Join-Path $d ($rel + '\' + $e.Cli)) } }
+    }
+  }
+  if ($hit -and -not ($found | Where-Object { $_.InstallDir -eq $hit.Dir })) {
+    $e.InstallDir = $hit.Dir
+    $e.CodeCmd = $hit.Cmd
     $found += $e
-    Write-Ok "$($e.Name): $dir"
+    Write-Ok "$($e.Name): $($hit.Dir)"
   }
 }
-if ($found.Count -eq 0) { throw 'No encuentro una instalacion de VS Code ni de VS Code Insiders.' }
+$zedConfig = Join-Path $env:APPDATA 'Zed'
+$zedFound = (Test-Path $zedConfig) -or (Test-Path (Join-Path $env:LOCALAPPDATA 'Programs\Zed\Zed.exe'))
+if ($zedFound) { Write-Ok "Zed: $zedConfig" }
+if ($found.Count -eq 0 -and -not $zedFound) { throw 'No encuentro VS Code, VS Code Insiders, Cursor, Windsurf, VSCodium, Trae, Antigravity ni Zed.' }
 
 # ---------------------------------------------------------------- theme
 Write-Step 'Instalando el tema Uzenix'
 $vsix = Get-ChildItem -Path $root -Filter 'uzenix-vscodetheme-*.vsix' | Sort-Object LastWriteTime -Descending | Select-Object -First 1
-if (-not $vsix) { throw 'No encuentro el archivo uzenix-vscodetheme-*.vsix junto a este script.' }
+if ($found.Count -gt 0 -and -not $vsix) { throw 'No encuentro el archivo uzenix-vscodetheme-*.vsix junto a este script.' }
 foreach ($e in $found) {
   & $e.CodeCmd --install-extension $vsix.FullName --force | Out-Host
   Write-Ok "$($vsix.Name) en $($e.Name)"
@@ -69,7 +87,7 @@ $geistFile = Install-UserFont 'GeistMono-Variable.ttf' 'Geist Mono (TrueType)' '
 $geistItalicFile = Install-UserFont 'GeistMono-Italic-Variable.ttf' 'Geist Mono Italic (TrueType)' 'https://github.com/google/fonts/raw/main/ofl/geistmono/GeistMono-Italic%5Bwght%5D.ttf'
 
 # ---------------------------------------------------------------- Nunito SemiBold in the VS Code UI
-Write-Step 'Aplicando Nunito SemiBold a la interfaz de VS Code'
+Write-Step 'Aplicando Nunito SemiBold a la interfaz (VS Code y derivados)'
 $cssPath = Join-Path $root 'extras\nunito-ui.css'
 $css = [IO.File]::ReadAllText($cssPath)
 $startTag = '<!-- uzenix-ui-font:start -->'
@@ -81,9 +99,13 @@ foreach ($e in $found) {
 $installDir = $e.InstallDir
 Write-Note $e.Name
 $searchRoots = @(Join-Path $installDir 'resources\app\out\vs\code') + @(Get-ChildItem -Path $installDir -Directory -ErrorAction SilentlyContinue | ForEach-Object { Join-Path $_.FullName 'resources\app\out\vs\code' } | Where-Object { Test-Path $_ })
-$htmls = @(Get-ChildItem -Path ($searchRoots | Where-Object { Test-Path $_ }) -Recurse -Filter 'workbench.html' -ErrorAction SilentlyContinue |
-  Where-Object { $_.FullName -match '\\resources\\app\\out\\vs\\code\\electron-[^\\]+\\workbench\\workbench\.html$' })
-if ($htmls.Count -eq 0) { throw 'No encuentro workbench.html dentro de la instalacion de VS Code.' }
+$existingRoots = @($searchRoots | Where-Object { Test-Path $_ })
+$htmls = @()
+if ($existingRoots.Count -gt 0) {
+  $htmls = @(Get-ChildItem -Path $existingRoots -Recurse -Filter 'workbench.html' -ErrorAction SilentlyContinue |
+    Where-Object { $_.FullName -match '\\resources\\app\\out\\vs\\code\\electron-[^\\]+\\workbench\\workbench\.html$' })
+}
+if ($htmls.Count -eq 0) { Write-Note "No encuentro workbench.html en $($e.Name): se omite la fuente de la interfaz." }
 
 try {
   foreach ($h in $htmls) {
@@ -154,5 +176,34 @@ if (Test-Path $settings) {
 Write-Ok $settings
 }
 
+# ---------------------------------------------------------------- Zed
+if ($zedFound) {
+  Write-Step 'Instalando Uzenix en Zed'
+  $zedThemes = Join-Path $zedConfig 'themes'
+  New-Item -ItemType Directory -Force -Path $zedThemes | Out-Null
+  Copy-Item -Force (Join-Path $root 'zed\themes\uzenix.json') (Join-Path $zedThemes 'uzenix.json')
+  Write-Ok (Join-Path $zedThemes 'uzenix.json')
+  $zs = Join-Path $zedConfig 'settings.json'
+  if (-not (Test-Path $zs)) { [IO.File]::WriteAllText($zs, "{`n}`n", $utf8) }
+  if (-not (Test-Path "$zs.uzenix.bak")) { Copy-Item $zs "$zs.uzenix.bak" }
+  $z = [IO.File]::ReadAllText($zs)
+  function Set-ZedKey([string]$text, [string]$key, [string]$value) {
+    $pattern = '"' + [regex]::Escape($key) + '"\s*:\s*("[^"]*"|\d+)'
+    if ([regex]::IsMatch($text, $pattern)) { return [regex]::Replace($text, $pattern, ('"' + $key + '": ' + $value)) }
+    return ([regex]'(?m)^\{').Replace($text, "{`n  `"$key`": $value,", 1)
+  }
+  if ($z -match '"theme"\s*:\s*\{') {
+    # the theme follows the system light/dark mode: set the dark variant
+    $z = [regex]::Replace($z, '("theme"\s*:\s*\{[^}]*?"dark"\s*:\s*)"[^"]*"', '${1}"Uzenix Soft"')
+  } else {
+    $z = Set-ZedKey $z 'theme' '"Uzenix Soft"'
+  }
+  $z = Set-ZedKey $z 'buffer_font_family' '"Geist Mono"'
+  $z = Set-ZedKey $z 'ui_font_family' '"Nunito"'
+  $z = Set-ZedKey $z 'ui_font_weight' '600'
+  [IO.File]::WriteAllText($zs, $z, $utf8)
+  Write-Ok "$zs (Uzenix Soft, Nunito SemiBold en la interfaz, Geist Mono en el editor)"
+}
+
 Write-Host ""
-Write-Host 'Listo. Cierra VS Code por completo y vuelve a abrirlo para ver la fuente Nunito en la interfaz.' -ForegroundColor Green
+Write-Host 'Listo. Cierra el editor por completo y vuelve a abrirlo para ver la fuente Nunito en la interfaz.' -ForegroundColor Green

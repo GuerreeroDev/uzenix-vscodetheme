@@ -5,3 +5,4 @@ images/**
 *.vsix
 install.ps1
 **/desktop.ini
+zed/**

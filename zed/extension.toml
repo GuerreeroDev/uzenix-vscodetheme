@@ -1,0 +1,7 @@
+id = "uzenix"
+name = "Uzenix"
+version = "1.5.0"
+schema_version = 1
+authors = ["Uzenix"]
+description = "Uzenix Soft and Uzenix Vivid: premium dark themes with a quiet grey interface and carefully tuned syntax colors."
+repository = "https://github.com/paabloosaancheez/uzenix-vscodetheme"

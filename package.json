@@ -1,8 +1,8 @@
 {
   "name": "uzenix-vscodetheme",
   "displayName": "Uzenix VSCode Theme",
-  "description": "A premium dark theme with neutral black and charcoal surfaces, a quiet grey interface and carefully tuned syntax colors.",
-  "version": "1.4.0",
+  "description": "A premium dark theme for VS Code, Cursor, Windsurf, VSCodium and Zed: neutral black and charcoal surfaces, a quiet grey interface and carefully tuned syntax colors.",
+  "version": "1.5.0",
   "publisher": "uzenix",
   "license": "MIT",
   "icon": "icon.png",
@@ -20,7 +20,11 @@
     "night",
     "semantic highlighting",
     "lua",
-    "typescript"
+    "typescript",
+    "cursor",
+    "windsurf",
+    "vscodium",
+    "zed"
   ],
   "main": "./extension.js",
   "activationEvents": [
@@ -95,7 +99,7 @@
     ]
   },
   "scripts": {
-    "build": "node scripts/build.js soft && node scripts/build.js vivid",
+    "build": "node scripts/build.js soft && node scripts/build.js vivid && node scripts/build-zed.js",
     "package": "npx --yes @vscode/vsce package --no-dependencies --allow-missing-repository"
   },
   "repository": {
