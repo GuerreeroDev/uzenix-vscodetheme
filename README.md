@@ -38,12 +38,12 @@ Elige tu editor:
 
 Descargas directas:
 
-- Extensión para VS Code y derivados: [**uzenix-vscodetheme-1.6.0.vsix**](https://github.com/paabloosaancheez/uzenix-vscodetheme/raw/main/uzenix-vscodetheme-1.6.0.vsix)
+- Extensión para VS Code y derivados: [**uzenix-vscodetheme-1.6.1.vsix**](https://github.com/paabloosaancheez/uzenix-vscodetheme/raw/main/uzenix-vscodetheme-1.6.1.vsix)
 - Tema para Zed: [**uzenix.json**](https://github.com/paabloosaancheez/uzenix-vscodetheme/raw/main/zed/themes/uzenix.json)
 
 ### VS Code
 
-1. Descarga [`uzenix-vscodetheme-1.6.0.vsix`](https://github.com/paabloosaancheez/uzenix-vscodetheme/raw/main/uzenix-vscodetheme-1.6.0.vsix).
+1. Descarga [`uzenix-vscodetheme-1.6.1.vsix`](https://github.com/paabloosaancheez/uzenix-vscodetheme/raw/main/uzenix-vscodetheme-1.6.1.vsix).
 2. En VS Code pulsa `Ctrl+Shift+P` (`Cmd+Shift+P` en Mac), escribe **Extensions: Install from VSIX…** y elige el archivo descargado.
 3. Pulsa `Ctrl+K` y luego `Ctrl+T` (`Cmd+K Cmd+T` en Mac) y elige **Uzenix Soft**, **Uzenix Vivid** o **Uzenix Black**.
 4. Opcional: `Ctrl+Shift+P` → **Preferences: Product Icon Theme** → **Uzenix Icons**.
@@ -51,14 +51,14 @@ Descargas directas:
 Desde la terminal, en la carpeta donde descargaste el archivo:
 
 ```powershell
-code --install-extension uzenix-vscodetheme-1.6.0.vsix
+code --install-extension uzenix-vscodetheme-1.6.1.vsix
 ```
 
 ### Cursor
 
 Cursor usa el mismo archivo que VS Code.
 
-1. Descarga [`uzenix-vscodetheme-1.6.0.vsix`](https://github.com/paabloosaancheez/uzenix-vscodetheme/raw/main/uzenix-vscodetheme-1.6.0.vsix).
+1. Descarga [`uzenix-vscodetheme-1.6.1.vsix`](https://github.com/paabloosaancheez/uzenix-vscodetheme/raw/main/uzenix-vscodetheme-1.6.1.vsix).
 2. En Cursor pulsa `Ctrl+Shift+P` (`Cmd+Shift+P` en Mac), escribe **Extensions: Install from VSIX…** y elige el archivo. También puedes arrastrar el archivo al panel de extensiones.
 3. Pulsa `Ctrl+K` y luego `Ctrl+T` (`Cmd+K Cmd+T` en Mac) y elige **Uzenix Soft**, **Uzenix Vivid** o **Uzenix Black**.
 4. Opcional: `Ctrl+Shift+P` → **Preferences: Product Icon Theme** → **Uzenix Icons**.
@@ -66,7 +66,7 @@ Cursor usa el mismo archivo que VS Code.
 Desde la terminal:
 
 ```powershell
-cursor --install-extension uzenix-vscodetheme-1.6.0.vsix
+cursor --install-extension uzenix-vscodetheme-1.6.1.vsix
 ```
 
 ### Windsurf, VSCodium, Trae, Antigravity y otros
@@ -74,8 +74,8 @@ cursor --install-extension uzenix-vscodetheme-1.6.0.vsix
 Todos los editores basados en VS Code usan el mismo `.vsix`: instálalo con **Extensions: Install from VSIX…** igual que en [VS Code](#vs-code), o desde la terminal:
 
 ```powershell
-windsurf --install-extension uzenix-vscodetheme-1.6.0.vsix   # Windsurf
-codium --install-extension uzenix-vscodetheme-1.6.0.vsix     # VSCodium
+windsurf --install-extension uzenix-vscodetheme-1.6.1.vsix   # Windsurf
+codium --install-extension uzenix-vscodetheme-1.6.1.vsix     # VSCodium
 ```
 
 ### Zed
