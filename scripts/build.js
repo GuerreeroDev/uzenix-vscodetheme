@@ -1087,6 +1087,8 @@ if (FULL) for (const rule of rules) {
 }
 for (const rule of rules) if (rule.settings.foreground) rule.settings.foreground = soften(rule.settings.foreground);
 // Colours the user picked as exact values stay as given.
+// All variants: tag attributes use a lighter blue.
+for (const rule of rules) if (rule.name === "Tag attributes") rule.settings.foreground = "#74a1ff";
 // Black: CSS property names and JSON keys use the property colour, CSS values their own colour.
 if (VARIANT === "black") for (const rule of rules) {
   if (/^(CSS properties|JSON key)/.test(rule.name)) rule.settings.foreground = p.teal;
