@@ -12,9 +12,10 @@
 
 ## Qué incluye
 
-- **Dos temas de color a elegir** en *Preferences: Color Theme*:
+- **Tres temas de color a elegir** en *Preferences: Color Theme*:
   - **Uzenix Soft:** fondos negro y carbón sin tintes de color y colores de código suaves. La barra lateral, las pestañas y la barra de estado son grises, y el editor tiene el mismo fondo que la barra lateral.
   - **Uzenix Vivid:** la misma estructura con fondo gris piedra oscuro (`#1e1f21`) y colores de código mucho más intensos.
+  - **Uzenix Black:** casi negro (`#0a0a0a`) en toda la interfaz, cursor verde y una paleta neón propia en tonos fríos: azul eléctrico, cian, menta, lima y rosa, con el naranja como único color cálido.
 - **Colores de código suaves y con contraste alto.** Cada color significa lo mismo en todos los lenguajes.
 - **Parámetros de Lua en toda la función.** El tema trae un pequeño analizador propio que colorea cada uso de un parámetro (`data`, `cb`…), no solo donde se declara. No necesita otra extensión.
 - **CSS dentro de JavaScript/TypeScript.** El CSS de `styled.div`, `css`, `createGlobalStyle`, `keyframes`… se colorea igual que en un archivo `.css`, sin instalar nada más.
@@ -37,35 +38,35 @@ Elige tu editor:
 
 Descargas directas:
 
-- Extensión para VS Code y derivados: [**uzenix-vscodetheme-1.5.0.vsix**](https://github.com/paabloosaancheez/uzenix-vscodetheme/raw/main/uzenix-vscodetheme-1.5.0.vsix)
+- Extensión para VS Code y derivados: [**uzenix-vscodetheme-1.6.0.vsix**](https://github.com/paabloosaancheez/uzenix-vscodetheme/raw/main/uzenix-vscodetheme-1.6.0.vsix)
 - Tema para Zed: [**uzenix.json**](https://github.com/paabloosaancheez/uzenix-vscodetheme/raw/main/zed/themes/uzenix.json)
 
 ### VS Code
 
-1. Descarga [`uzenix-vscodetheme-1.5.0.vsix`](https://github.com/paabloosaancheez/uzenix-vscodetheme/raw/main/uzenix-vscodetheme-1.5.0.vsix).
+1. Descarga [`uzenix-vscodetheme-1.6.0.vsix`](https://github.com/paabloosaancheez/uzenix-vscodetheme/raw/main/uzenix-vscodetheme-1.6.0.vsix).
 2. En VS Code pulsa `Ctrl+Shift+P` (`Cmd+Shift+P` en Mac), escribe **Extensions: Install from VSIX…** y elige el archivo descargado.
-3. Pulsa `Ctrl+K` y luego `Ctrl+T` (`Cmd+K Cmd+T` en Mac) y elige **Uzenix Soft** o **Uzenix Vivid**.
+3. Pulsa `Ctrl+K` y luego `Ctrl+T` (`Cmd+K Cmd+T` en Mac) y elige **Uzenix Soft**, **Uzenix Vivid** o **Uzenix Black**.
 4. Opcional: `Ctrl+Shift+P` → **Preferences: Product Icon Theme** → **Uzenix Icons**.
 
 Desde la terminal, en la carpeta donde descargaste el archivo:
 
 ```powershell
-code --install-extension uzenix-vscodetheme-1.5.0.vsix
+code --install-extension uzenix-vscodetheme-1.6.0.vsix
 ```
 
 ### Cursor
 
 Cursor usa el mismo archivo que VS Code.
 
-1. Descarga [`uzenix-vscodetheme-1.5.0.vsix`](https://github.com/paabloosaancheez/uzenix-vscodetheme/raw/main/uzenix-vscodetheme-1.5.0.vsix).
+1. Descarga [`uzenix-vscodetheme-1.6.0.vsix`](https://github.com/paabloosaancheez/uzenix-vscodetheme/raw/main/uzenix-vscodetheme-1.6.0.vsix).
 2. En Cursor pulsa `Ctrl+Shift+P` (`Cmd+Shift+P` en Mac), escribe **Extensions: Install from VSIX…** y elige el archivo. También puedes arrastrar el archivo al panel de extensiones.
-3. Pulsa `Ctrl+K` y luego `Ctrl+T` (`Cmd+K Cmd+T` en Mac) y elige **Uzenix Soft** o **Uzenix Vivid**.
+3. Pulsa `Ctrl+K` y luego `Ctrl+T` (`Cmd+K Cmd+T` en Mac) y elige **Uzenix Soft**, **Uzenix Vivid** o **Uzenix Black**.
 4. Opcional: `Ctrl+Shift+P` → **Preferences: Product Icon Theme** → **Uzenix Icons**.
 
 Desde la terminal:
 
 ```powershell
-cursor --install-extension uzenix-vscodetheme-1.5.0.vsix
+cursor --install-extension uzenix-vscodetheme-1.6.0.vsix
 ```
 
 ### Windsurf, VSCodium, Trae, Antigravity y otros
@@ -73,8 +74,8 @@ cursor --install-extension uzenix-vscodetheme-1.5.0.vsix
 Todos los editores basados en VS Code usan el mismo `.vsix`: instálalo con **Extensions: Install from VSIX…** igual que en [VS Code](#vs-code), o desde la terminal:
 
 ```powershell
-windsurf --install-extension uzenix-vscodetheme-1.5.0.vsix   # Windsurf
-codium --install-extension uzenix-vscodetheme-1.5.0.vsix     # VSCodium
+windsurf --install-extension uzenix-vscodetheme-1.6.0.vsix   # Windsurf
+codium --install-extension uzenix-vscodetheme-1.6.0.vsix     # VSCodium
 ```
 
 ### Zed
@@ -83,7 +84,7 @@ codium --install-extension uzenix-vscodetheme-1.5.0.vsix     # VSCodium
 2. Muévelo a la carpeta de temas de Zed (créala si no existe):
    - **Windows:** pulsa `Win+R`, escribe `%APPDATA%\Zed\themes` y pulsa Enter.
    - **macOS y Linux:** `~/.config/zed/themes/`
-3. En Zed pulsa `Ctrl+K` y luego `Ctrl+T` (`Cmd+K Cmd+T` en Mac), escribe **Uzenix** y elige **Uzenix Soft** o **Uzenix Vivid**. Si no aparece, reinicia Zed.
+3. En Zed pulsa `Ctrl+K` y luego `Ctrl+T` (`Cmd+K Cmd+T` en Mac), escribe **Uzenix** y elige **Uzenix Soft**, **Uzenix Vivid** o **Uzenix Black**. Si no aparece, reinicia Zed.
 
 O con un solo comando:
 
@@ -136,7 +137,7 @@ En Zed, Nunito y Geist Mono se ponen con sus propios ajustes, sin tocar el progr
 |---|---|---|---|---|
 | VS Code / Insiders | ✓ | ✓ | ✓ | ✓ |
 | Cursor, Windsurf, VSCodium, Trae, Antigravity | ✓ | ✓ | ✓ | ✓ |
-| Zed | ✓ (Soft y Vivid) | — | lo resuelve Zed con su propio resaltado | ✓ (ajuste nativo de Zed) |
+| Zed | ✓ (Soft, Vivid y Black) | — | lo resuelve Zed con su propio resaltado | ✓ (ajuste nativo de Zed) |
 
 Zed usa su propio sistema de colores, así que el tema se genera a partir de los de VS Code (`npm run build`). Hay dos diferencias: `true` y `false` comparten color, y todos los operadores salen en gris como `=` y `==`, porque Zed no los distingue.
 
@@ -225,6 +226,49 @@ Zed usa su propio sistema de colores, así que el tema se genera a partir de los
 ### JSON
 ![JSON · Vivid](images/vivid/json.png)
 
+
+---
+
+## Capturas: Uzenix Black
+
+### JSX (React)
+![JSX (React) · Black](images/black/jsx.png)
+
+### TypeScript
+![TypeScript · Black](images/black/typescript.png)
+
+### Lua
+![Lua · Black](images/black/lua.png)
+
+### Java
+![Java · Black](images/black/java.png)
+
+### Python
+![Python · Black](images/black/python.png)
+
+### C#
+![C# · Black](images/black/csharp.png)
+
+### PHP
+![PHP · Black](images/black/php.png)
+
+### C++
+![C++ · Black](images/black/cpp.png)
+
+### HTML
+![HTML · Black](images/black/html.png)
+
+### CSS
+![CSS · Black](images/black/css.png)
+
+### CSS dentro de JSX (styled-components)
+![CSS dentro de JSX (styled-components) · Black](images/black/styled.png)
+
+### SQL
+![SQL · Black](images/black/sql.png)
+
+### JSON
+![JSON · Black](images/black/json.png)
 
 ---
 

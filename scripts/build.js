@@ -3,7 +3,9 @@ const fs = require("fs");
 const path = require("path");
 // Variant: "soft" (neutral black, code at 88% opacity) or "vivid" (stone-grey
 // background, saturated code colours at full strength).
-const VARIANT = process.argv[2] === "vivid" ? "vivid" : "soft";
+// "black": pure black (#000000) everywhere, One Dark-style code colours at full strength.
+const VARIANT = ["vivid", "black"].includes(process.argv[2]) ? process.argv[2] : "soft";
+const FULL = VARIANT !== "soft"; // code colours at 100% (no softening)
 const out = process.argv[3] || path.join(__dirname, "..", "themes", `uzenix-${VARIANT}.json`);
 
 // ---------------------------------------------------------------- palette
@@ -56,6 +58,17 @@ if (VARIANT === "vivid") Object.assign(p, {
   fgFaint: "#56585c",
   accent: "#c8c9cc",
 });
+
+// Black: near-black surfaces, almost no visible borders.
+if (VARIANT === "black") Object.assign(p, {
+  bg0: "#0a0a0a", bg1: "#0a0a0a", bg2: "#0a0a0a",
+  bg3: "#141414", // widgets, popups, inputs
+  bg4: "#1c1c1c", // hover / raised
+  bg5: "#2c2d33", // strong selection in lists
+  line: "#121212", border: "#121212", borderStrong: "#1c1c1c",
+  fgFaint: "#4e5058", accent: "#c8c8c8",
+});
+
 
 const a = (hex, alpha) => hex + Math.round(alpha * 255).toString(16).padStart(2, "0");
 
@@ -736,6 +749,17 @@ const c = {
   "symbolIcon.variableForeground": p.fg,
 };
 
+// Black: the Hyper-style editor details.
+if (VARIANT === "black") Object.assign(c, {
+  "editorCursor.foreground": "#14fa50",
+  "editorMultiCursor.primary.foreground": "#14fa50",
+  "terminalCursor.foreground": "#14fa50",
+  "editor.selectionBackground": "#484e5b",
+  "editor.inactiveSelectionBackground": "#484e5b80",
+  "editorLineNumber.foreground": "#495162",
+  "editorLineNumber.activeForeground": "#aab1c0",
+});
+
 // Vivid: the few fixed neutral greys of the UI get the blue tint as well.
 if (VARIANT === "vivid") {
   const tint = { "#161615": "#28292c", "#181818": "#2f3033", "#2a2a2a": "#3a3b3f", "#1d1d1f": "#242527", "#262628": "#2b2c2f", "#5c5c5c": "#636468", "#58585b": "#606165" };
@@ -776,6 +800,23 @@ if (VARIANT === "vivid") Object.assign(p, {
   number: "#c6e94b", // numbers, units (lime)
   variable: "#e4e6ea", // variables (soft white)
   comment: "#6f737a", // comments (neutral grey)
+});
+// Black: its own neon palette on near-black, at full strength. Cool hues, one warm accent.
+if (VARIANT === "black") Object.assign(p, {
+  violet: "#4d8dff", // keywords, storage (electric blue)
+  sky: "#4d8dff", // operators
+  blue: "#00e5ff", // functions, methods (cyan)
+  cyan: "#3dffb0", // built-in types, CSS values (mint)
+  amber: "#3dffb0", // classes, interfaces, namespaces (mint)
+  green: "#b8ff5c", // strings (lime)
+  peach: "#ff9e3d", // constants, nil (orange, the only warm colour)
+  rose: "#ff9e3d", // this / self
+  teal: "#a9b8ff", // properties, object keys, CSS property names (periwinkle)
+  orchid: "#ff6fb5", // parameters, CSS selectors (pink)
+  number: "#ff9e3d", // numbers (orange)
+  variable: "#d6deeb", // variables (pale blue-grey)
+  comment: "#6b7280", // comments
+  punct: "#b4b4b4",
 });
 // Identifiers that a grammar leaves unscoped (common in Lua) use the editor
 // foreground, so give it the variable colour too.
@@ -1039,13 +1080,18 @@ const softenSoft = (hex) => {
   return "#" + [1, 3, 5].map((i) => mix(i).toString(16).padStart(2, "0")).join("") + hex.slice(7);
 };
 // Vivid keeps its colours exactly as given.
-const soften = VARIANT === "vivid" ? (hex) => hex : softenSoft;
-if (VARIANT === "vivid") for (const rule of rules) {
+const soften = FULL ? (hex) => hex : softenSoft;
+if (FULL) for (const rule of rules) {
   if (rule.name === "Boolean true (green)") rule.settings.foreground = "#4ade80";
   if (rule.name === "Boolean false (red)") rule.settings.foreground = "#f25555";
 }
 for (const rule of rules) if (rule.settings.foreground) rule.settings.foreground = soften(rule.settings.foreground);
 // Colours the user picked as exact values stay as given.
+// Black: CSS property names and JSON keys use the property colour, CSS values their own colour.
+if (VARIANT === "black") for (const rule of rules) {
+  if (/^(CSS properties|JSON key)/.test(rule.name)) rule.settings.foreground = p.teal;
+  if (rule.name === "CSS values & keywords") rule.settings.foreground = p.cyan;
+}
 const EXACT = new Set(["CSS colons"]);
 for (const rule of rules) if (EXACT.has(rule.name)) rule.settings.foreground = p.punct;
 for (const k of Object.keys(semantic)) {
@@ -1058,7 +1104,7 @@ for (let i = 1; i <= 6; i++) c[`editorBracketHighlight.foreground${i}`] = soften
 
 const theme = {
   $schema: "vscode://schemas/color-theme",
-  name: VARIANT === "vivid" ? "Uzenix Vivid" : "Uzenix Soft",
+  name: { soft: "Uzenix Soft", vivid: "Uzenix Vivid", black: "Uzenix Black" }[VARIANT],
   type: "dark",
   semanticHighlighting: true,
   colors: c,

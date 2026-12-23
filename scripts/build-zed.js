@@ -9,6 +9,7 @@ const pkg = require(path.join(root, "package.json"));
 const variants = [
   { name: "Uzenix Soft", file: "themes/uzenix-soft.json" },
   { name: "Uzenix Vivid", file: "themes/uzenix-vivid.json" },
+  { name: "Uzenix Black", file: "themes/uzenix-black.json" },
 ];
 
 // ---------------------------------------------------------------- TextMate scope lookup
@@ -233,7 +234,7 @@ name = "Uzenix"
 version = "${pkg.version}"
 schema_version = 1
 authors = ["Uzenix"]
-description = "Uzenix Soft and Uzenix Vivid: premium dark themes with a quiet grey interface and carefully tuned syntax colors."
+description = "Uzenix Soft, Uzenix Vivid and Uzenix Black: premium dark themes with a quiet grey interface and carefully tuned syntax colors."
 repository = "${pkg.repository.url}"
 `
 );
